@@ -60,7 +60,7 @@ abstract class Monitor extends EventMonitor {
                     url += "&limit=300&groups=$groups"
                 }
 
-                def data = new URL(url).text
+                def data = new URL(url).getText(FEED_PARAMS)
                 def parsedData = parseFeed(data)
                 def element = new Element(key, parsedData)
                 element.timeToLive = 120
