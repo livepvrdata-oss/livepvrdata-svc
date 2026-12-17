@@ -58,7 +58,7 @@ abstract class MotorSportMonitor extends EventMonitor {
 		def events = AppRuntime.instance.statusCache.get(key)
 		if(events == null) {
 			try {
-				def data = new URL(String.format(FEED_URL, sport, league, date)).getText(requestProperties: ['User-Agent': USER_AGENT])
+				def data = new URL(String.format(FEED_URL, sport, league, date)).getText(FEED_PARAMS)
 				def parsedData = parseFeed(data)
 				def element = new Element(key, parsedData)
 				element.timeToLive = 120

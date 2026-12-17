@@ -19,7 +19,7 @@ public final class EspnMonitorUtils {
     def groups = AppRuntime.instance.statusCache.get(key)
 
     if(groups == null) {
-        String data = new URL(conferencesUrl).getText(requestProperties: ['User-Agent': EventMonitor.USER_AGENT])
+        String data = new URL(conferencesUrl).getText(EventMonitor.FEED_PARAMS)
         def json = new JsonSlurper().parseText(data)
 
         String groupData = json.conferences.findResults {

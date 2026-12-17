@@ -19,9 +19,12 @@ import java.io.IOException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.TimeZone;
 import java.util.regex.Matcher;
@@ -43,6 +46,16 @@ public abstract class EventMonitor {
 	// Upstream feeds (ESPN) reject Java's default "Java/x.y.z" User-Agent with HTTP 403, so every
 	// outbound request must identify itself explicitly.
 	static public final String USER_AGENT = "livepvrdata-svc/2.1.1 (SageTV Live PVR Data Server; +https://github.com/OpenSageTV)";
+	static public final int FEED_TIMEOUT_MS = 15000;
+	// Parameters for Groovy's URL.getText(Map): bounded timeouts so a stalled feed cannot hang a monitor thread.
+	static public final Map<String, Object> FEED_PARAMS;
+	static {
+		Map<String, Object> params = new HashMap<String, Object>();
+		params.put("connectTimeout", FEED_TIMEOUT_MS);
+		params.put("readTimeout", FEED_TIMEOUT_MS);
+		params.put("requestProperties", Collections.singletonMap("User-Agent", USER_AGENT));
+		FEED_PARAMS = Collections.unmodifiableMap(params);
+	}
 	
 	static public final String longToStr(long date, TimeZone tz) {
 		SimpleDateFormat fmt = new SimpleDateFormat(DATE_FMT);

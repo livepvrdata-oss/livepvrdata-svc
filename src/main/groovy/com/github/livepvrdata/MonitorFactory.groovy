@@ -49,10 +49,10 @@ class MonitorFactory {
       case ~/WNBA Basketball|\d{4} WNBA Finals/:
         monitor = new WNBA(req.details, 1000L * req.start)
         break
-      case ~/Women's College Basketball/:
+      case ~/Women's College Basketball|\d{4} NCAA Women's Basketball Tournament/:
         monitor = new CBBW(req.details, 1000L * req.start);
         break
-      case ~/College Basketball|\d{4} NCAA Basketball Tournament/:
+      case ~/College Basketball|\d{4} NCAA (?:Men's )?Basketball Tournament/:
         monitor = new CBBM(req.details, 1000L * req.start)
         break
       case ~/College Football|College Football Playoff National Championship/:
