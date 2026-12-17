@@ -40,6 +40,9 @@ public abstract class EventMonitor {
 	static public final String TEAM_REGEX_STR = "[A-Z][\\w\\s-&'\\.\\(\\)\\d]+";
 	static public final String EVENT_REGEX_STR = "(" + TEAM_REGEX_STR + ") (?:at|vs\\.{0,1}|\u00E0|contre) (" + TEAM_REGEX_STR + ")";
 	static public final String DATE_FMT = "yyyyMMdd";
+	// Upstream feeds (ESPN) reject Java's default "Java/x.y.z" User-Agent with HTTP 403, so every
+	// outbound request must identify itself explicitly.
+	static public final String USER_AGENT = "livepvrdata-svc/2.1.1 (SageTV Live PVR Data Server; +https://github.com/OpenSageTV)";
 	
 	static public final String longToStr(long date, TimeZone tz) {
 		SimpleDateFormat fmt = new SimpleDateFormat(DATE_FMT);

@@ -57,7 +57,7 @@ class CFL extends EventMonitor {
 		def events = AppRuntime.instance.statusCache.get(key)
 		if(events == null) {
 			try {
-				def data = new URL(FEED_URL).text
+				def data = new URL(FEED_URL).getText(requestProperties: ['User-Agent': USER_AGENT])
 				def parsedData = parseFeed(data)
 				def element = new Element(key, parsedData)
 				element.timeToLive = 120

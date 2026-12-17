@@ -34,7 +34,6 @@ ant.properties['last-modified'] = lastModified()
 
 repositories {
 	mavenCentral()
-	jcenter()
 }
 
 sourceSets {

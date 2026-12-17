@@ -83,7 +83,7 @@ class EventMonitorMLB extends EventMonitor {
 		if(events == null) {
 			def input = dateStr.split('\\|')
 			try {
-				def data = new URL(String.format(FEED_URL, input[0], input[1], input[2])).text
+				def data = new URL(String.format(FEED_URL, input[0], input[1], input[2])).getText(requestProperties: ['User-Agent': USER_AGENT])
 				def parsedData = parseFeed(data)
 				def element = new Element(key, parsedData)
 				if(date.format('yyyyMMdd', FEED_TIME_ZONE).toInteger() > new Date().format('yyyyMMdd', FEED_TIME_ZONE).toInteger())

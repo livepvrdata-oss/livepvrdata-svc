@@ -2,6 +2,7 @@ package com.github.livepvrdata.monitors.espn.json;
 
 import com.github.livepvrdata.AppRuntime
 import com.github.livepvrdata.common.data.Event
+import com.github.livepvrdata.monitors.EventMonitor
 
 import groovy.json.JsonSlurper
 import net.sf.ehcache.Element
@@ -18,7 +19,7 @@ public final class EspnMonitorUtils {
     def groups = AppRuntime.instance.statusCache.get(key)
 
     if(groups == null) {
-        String data = new URL(conferencesUrl).text
+        String data = new URL(conferencesUrl).getText(requestProperties: ['User-Agent': EventMonitor.USER_AGENT])
         def json = new JsonSlurper().parseText(data)
 
         String groupData = json.conferences.findResults {
